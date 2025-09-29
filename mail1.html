@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подтверждение заказа</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo img {
+            max-width: 100px;
+        }
+        
+        .main img {
+            max-width: 640px;
+            width: 100%;
+        }
+        
+        .order-status {
+            font-size: 16px;
+            color: #666666;
+            margin-bottom: 30px;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .order-item {
+            font-size: 16px;
+            color: #333333;
+            margin-bottom: 5px;
+        }
+        
+        .delivery-info {
+            font-size: 16px;
+            color: #333333;
+            margin-bottom: 5px;
+        }
+        
+        .delivery-note {
+            font-size: 14px;
+            color: #666666;
+            font-style: italic;
+        }
+        
+        .total-box {
+            background-color: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .total-label {
+            font-size: 16px;
+            color: #666666;
+            margin-bottom: 10px;
+        }
+        
+        .total-amount {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .payment-info {
+            font-size: 16px;
+            color: #333333;
+            margin-bottom: 5px;
+        }
+        
+        .certificate-info {
+            font-size: 14px;
+            color: #666666;
+            margin-top: 10px;
+        }
+        
+        .delivery-method {
+            font-size: 16px;
+            color: #333333;
+            margin-bottom: 5px;
+        }
+        
+        .pickup-address {
+            font-size: 16px;
+            color: #333333;
+            margin-top: 10px;
+        }
+        
+        .contact-info {
+            font-size: 16px;
+            color: #333333;
+            margin-bottom: 5px;
+        }
+        
+        .comments {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        
+        .comment-text {
+            font-size: 14px;
+            color: #333333;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .comment-text:last-child {
+            margin-bottom: 0;
+        }
+        
+        .link {
+            color: #3498db;
+            text-decoration: underline;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .footer-text {
+            font-size: 16px;
+            color: #333333;
+            margin-bottom: 10px;
+        }
+        
+        .footer-link {
+            color: #3498db;
+            text-decoration: underline;
+        }
+        
+        .email {
+            font-size: 16px;
+            color: #3498db;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo" style="border-bottom: 1px solid #E3E7EF;">
+        <img src="./logo.png" alt="Logo">
+    </div>
+    <div class="container">
+        <div class="main">
+            <img src="./1.png" alt="Main Image">
+        </div>
+        
+        <h2 class="greeting">Уважаемый Андрей Петров</h2>
+        
+        <p class="order-status">Ваш заказ №22876 от 30.06.2025 14:50:07 принят.</p>
+        
+        <div class="section">
+            <h3 class="section-title">Состав заказа:</h3>
+            <p class="order-item">Эхолот Практик 8 Маяк - 1.00 x 14 500 р.</p>
+        </div>
+        
+        <div class="section">
+            <h3 class="section-title">Доставка:</h3>
+            <p class="delivery-info">Ор.</p>
+            <p class="delivery-note">Стоимость доставки указана предварительная, точная стоимость рассчитывается при подтверждении заказа менеджером интернет-магазина.</p>
+        </div>
+        
+        <div class="total-box">
+            <div class="total-label">Сумма заказа:</div>
+            <div class="total-amount">14 500 ₽</div>
+        </div>
+        
+        <div class="section">
+            <h3 class="section-title">Оплата:</h3>
+            <p class="payment-info">Наличными при получении/Картой при получении</p>
+            <p class="certificate-info">В заказе использован сертификат 1750430794 на сумму 3000 рублей.</p>
+        </div>
+        
+        <div class="section">
+            <h3 class="section-title">Способ доставки:</h3>
+            <p class="delivery-method">Самовывоз</p>
+            <p class="pickup-address">Пункт самовывоза: г. Зеленоград, ул. Хаводская, д. 31, стр. 1 (выдача в день заказа)</p>
+        </div>
+        
+        <div class="section">
+            <h3 class="section-title">Телефон:</h3>
+            <p class="contact-info">+7 899 999-99-99</p>
+        </div>
+        
+        <div class="comments">
+            <h3 class="section-title">Комментарий:</h3>
+            <p class="comment-text">Данный заказ действителен в течение 2 дней с даты оформления.</p>
+            <p class="comment-text">В указанный срок наш менеджер свяжется с Вами по контактному телефону для подтверждения адреса доставки, состава заказа и иных условий.</p>
+            <p class="comment-text">В случае отсутствия ответа и/или невозможности связаться с Вами, такие действия будут трактоваться в качестве Вашего отказа от данного заказа и от дальнейшего исполнения договора купли-продажи.</p>
+            <p class="comment-text">В случае Вашего отказа Вы всегда сможете сделать новый заказ на сайте <a href="https://rusonar.ru" class="link">rusonar.ru</a></p>
+        </div>
+        
+        <div class="footer">
+            <p class="footer-text">С уважением к Вам, администрация <span class="footer-link">Интернет-магазина!</span></p>
+            <p class="email">E-mail: praktik@rusonar.ru</p>
+        </div>
+    </div>
+</body>
+</html>

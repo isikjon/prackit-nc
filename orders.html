@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><script type="text/javascript" src="/___vscode_livepreview_injected_script"></script><script type="text/javascript" src="/___vscode_livepreview_injected_script"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказ №22774</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+        @import url('https://fonts.cdnfonts.com/css/tt-runs-trial');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            font-family: "IBM Plex Sans" !important;
+        }
+        body {
+            background-color: #F5F8FA;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .status-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            border-radius: 8px 8px 0 0;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-radius: 24px;
+            margin: 10px 0;
+        }
+
+        .tab.active {
+            background-color: #3F8AE0;
+            color: #FFFFFF;
+        }
+
+        .tab.inactive {
+            background-color: transparent;
+            color: #3F8AE0;
+            border: 1px solid #3F8AE0;
+            /* border-bottom: none; */
+        }
+
+        .main-card {
+            background-color: #FFFFFF;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            /* padding: 32px; */
+            margin-top: -1px;
+        }
+
+        .order-summary {
+            margin-bottom: 32px;
+        }
+
+        .order-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #3F8AE0;
+            line-height: 1.4;
+            border-bottom: 1px solid #EEEEEE;
+            padding: 15px 30px;
+        }
+
+        .section {
+            margin-bottom: 32px;
+            padding: 0 25px 10px 25px;
+            border-bottom: 1px solid #EEEEEE;
+        }
+
+        .section:nth-child(3) {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .section-label {
+            display: inline-block;
+            background-color: #F0F6FD;
+            color: #666666;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333333;
+        }
+
+        .status-tag {
+            padding: 8px 20px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-tag.not-paid {
+            background-color: #FF44330D;
+            color: #FF4433;
+            border: 1px solid #FF44331A;
+        }
+
+        .status-tag.not-shipped {
+            background-color: #FEEAEA;
+            color: #EB5757;
+        }
+
+        .amount-info {
+            color: #666666;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .change-payment-link {
+            color: #3366CC;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .pay-button {
+            background-color: #FD5C00;
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 6px;
+            font-family: "TT Runs Trial" !important;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            float: right;
+            margin-top: -40px;
+        }
+
+        .delivery-details {
+            color: #666666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .delivery-details div {
+            margin-bottom: 4px;
+        }
+
+        .footer-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            /* padding-top: 20px; */
+            border-top: 1px solid #F0F0F0;
+            padding: 25px 25px;
+        }
+
+        .more-details-link {
+            color: #3366CC;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .right-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .repeat-order-link {
+            color: #3366CC;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cancel-order-link {
+            color: #9A9A9A;
+            text-decoration: none;
+            font-size: 14px;
+            text-decoration: underline;
+        }
+
+        .refresh-icon {
+            width: 16px;
+            height: 16px;
+            background-color: #3366CC;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .refresh-icon::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            border: 2px solid #FFFFFF;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+        }
+
+        .clearfix::after {
+            content: '';
+            display: table;
+            clear: both;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+
+            .status-tabs {
+                flex-direction: column;
+                gap: 8px;
+                margin: 10px 0;
+            }
+
+            .tab {
+                width: 100%;
+                text-align: center;
+                margin: 0;
+            }
+
+            .main-card {
+                margin-top: 0;
+            }
+
+            .order-title {
+                padding: 15px 20px;
+                font-size: 16px;
+            }
+
+            .section {
+                padding: 0 20px 15px 20px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .status-tag {
+                align-self: flex-start;
+            }
+
+            .pay-button {
+                float: none;
+                width: 100%;
+                margin-top: 15px;
+                padding: 15px 32px;
+            }
+
+            .footer-actions {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+                align-items: center;
+            }
+
+            .right-actions {
+                flex-direction: column;
+                gap: 5px;
+                width: 100%;
+            }
+
+            .repeat-order-link,
+            .cancel-order-link {
+                width: 100%;
+                text-align: center;
+                padding: 10px;
+                margin: 0 auto;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .order-title {
+                font-size: 14px;
+                padding: 12px 15px;
+            }
+
+            .section {
+                padding: 0 15px 12px 15px;
+            }
+
+            .section-title {
+                font-size: 14px;
+            }
+
+            .pay-button {
+                padding: 12px 24px;
+                font-size: 13px;
+            }
+
+            .footer-actions {
+                /* padding: 15px; */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="status-tabs">
+            <div class="tab active">Принят, ожидает оплаты</div>
+            <div class="tab inactive">Оплачен, ожидает отправки</div>
+        </div>
+
+        <div class="main-card">
+            <div class="order-summary">
+                <h1 class="order-title">Заказ №22774 от 19.06.2025, 1 товар на сумму 500 р.</h1>
+            </div>
+
+            <div class="section">
+                <div class="section-label">Оплата</div>
+                <div class="section-header">
+                    <div class="section-title">Счет №22774/1 от 19.06.2025. Банковские карты</div>
+                    <div class="status-tag not-paid">Не оплачено</div>
+                </div>
+                <div class="amount-info">Сумма к оплате по счету: 500 р.</div>
+                <a href="#" class="change-payment-link">Изменить способ оплаты</a>
+                <div class="clearfix">
+                    <button class="pay-button">ОПЛАТИТЬ</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-label">Доставка</div>
+                <div class="section-header">
+                    <div class="section-title">Отгрузка №, стоимость доставки 0 р.</div>
+                    <div class="status-tag not-paid">Не отгружено</div>
+                </div>
+                <div class="delivery-details">
+                    <div>Статус отгрузки: Ожидает обработки</div>
+                    <div>Служба доставки: Доставка курьером</div>
+                </div>
+            </div>
+
+            <div class="footer-actions">
+                <a href="#" class="more-details-link">Подробнее о заказе</a>
+                <div class="right-actions">
+                    <a href="#" class="repeat-order-link">
+                        Повторить заказ
+                    </a>
+                    <a href="#" class="cancel-order-link">Отменить заказ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
